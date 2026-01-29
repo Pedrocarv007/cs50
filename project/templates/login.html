@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Loggin
+{% endblock %}
+
+{% block main %}
+    {% if get_flashed_messages() %}
+    <header>
+        <div class="alert" id="flash-message">
+            {{ get_flashed_messages() | join(" ") }}
+        </div>
+    </header>
+    <script>
+    setTimeout(function() {
+        document.getElementById('flash-message').style.display = 'none';
+    }, 2500);
+    </script>
+    {% endif %}
+    <div class="wrapper" id="form_log">
+        <div class="formulario_log"  id="login">
+            <h1>Login</h1>
+            <p>Welcome back!!!!</p>
+            <form action="/login" method="post">
+                <div>
+                    <label for="email">Email:</label>
+                    <input name="email"  type="email" placeholder="receitascarv@gmail.com">
+                </div>
+                <div>
+                    <label for="password">Password:</label>
+                    <input name="password" type="password">
+                </div>
+                <button type="submit">Log in</button>
+            </form>
+        </div>
+        <div class="formulario_log" id="register">
+            <h1>Register</h1>
+            <p>Come and become a chef with us!!!!</p>
+            <form action="/register" method="post">
+                <div>
+                    <label for="email">Email:</label>
+                    <input name="email"  type="email" placeholder="receitascarv@gmail.com">
+                </div>
+                <div>
+                    <label for="password">Password:</label>
+                    <input name="password"  type="password">
+                </div>
+                <div>
+                    <label  for="re-password">Repeat Password:</label>
+                    <input name="re-password"  type="password">
+                </div>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+

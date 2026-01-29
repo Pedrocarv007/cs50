@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Receitascarv
+{% endblock %}
+
+{% block main %}
+      {% if get_flashed_messages() %}
+      <header>
+          <div class="alert" id="flash-message">
+              {{ get_flashed_messages() | join(" ") }}
+          </div>
+      </header>
+      <script>
+        setTimeout(function() {
+          document.getElementById('flash-message').style.display = 'none';
+        }, 2500);
+      </script>
+      {% endif %}
+    <div class="up">
+            <div class="slideshow-container">
+
+                <div class="mySlides left_slide" id="slide_left">
+                  <img class="img_slide" src="/static/upload/{{ image3 }}">
+                  <div class="recipe_name_hover" style="display: none;"><a href="{{ url_for('search', name=image_name3) }}">{{ image_name3 }}</a></div>
+                </div>
+
+                <div class="mySlides" id="slide_center">
+                  <img class="img_slide" id="img_center" src="/static/upload/{{ image2 }}">
+                  <div class="name_recipe">
+                      <div class="border_recipe_name"></div>
+
+                      <div class="recipe_name_hover"><a href="{{ url_for('search', name=image_name2) }}">{{ image_name2 }}</a></div>
+
+                      <div class="border_recipe_name"></div>
+                  </div>
+                </div>
+
+
+                <div class="mySlides right_slide" id="slide_right">
+                  <img class="img_slide" src="/static/upload/{{ image1 }}">
+                  <div class="recipe_name_hover" style="display: none;"><a href="{{ url_for('search', name=image_name1) }}">{{ image_name1 }}</a></div>
+                </div>
+
+                <a class="prev" onclick="showSlides(-1)">❮</a>
+                <a class="next" onclick="showSlides(1)">❯</a>
+            </div>
+    </div>
+    <div class="bottom">
+        <h1> Why did I choose to create a recipe website? </h1>
+        <p>I have always liked cooking and as the final project asks for something that can impact my community and is also one of my interests, I thought why not combine the two things that I like most, so I created this website</p>
+        <h1> Why RECEITASCARV? </h1>
+        <p> because carv is the diminutive for my family name Carvalho and receitas is Portuguese for recipes</p>
+      </div>
+{% endblock %}

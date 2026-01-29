@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    New password
+{% endblock %}
+
+{% block main %}
+    <form action="/newpass" method="post">
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" id="newpass" name="newpass" placeholder="New password" type="password">
+        </div>
+        <div class="mb-3">
+            <input class="form-control mx-auto w-auto" id="con_password" name="con_password" placeholder="Repeat Password" type="password">
+        </div>
+        <button class="btn btn-primary" type="submit">UPDATE</button>
+    </form>
+{% endblock %}

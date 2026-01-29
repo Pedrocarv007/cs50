@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Recipes
+{% endblock %}
+
+{% block main %}
+    <div class="recipe_container">
+
+    <!-- adicionar jinja sintaxe para buscar receitas no banco de dados -->
+
+        {% for row in rows %}
+                <div class="recipe">
+                    <a href="{{ url_for('search', name=row.name) }}">
+                        <div class="recipe_photo_container">
+                            <img src="/static/upload/{{row.image}}">
+                        </div>
+
+                        <div class="recipe_name_container">{{row.name}}</div>
+                    </a>
+                </div>
+        {% endfor %}
+    </div>
+{% endblock %}

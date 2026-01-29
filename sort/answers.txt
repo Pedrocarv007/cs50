@@ -1,0 +1,11 @@
+sort1 uses: Bubble Sort
+
+How do you know?: Because it was faster than sort3 when used on sorted50000.txt
+
+sort2 uses: Merge Sort
+
+How do you know?: Because it was the fastest one to do the random50000.txt
+
+sort3 uses: Selection Sort
+
+How do you know?: Because it was the last one.

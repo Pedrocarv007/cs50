@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add Recipe
+{% endblock %}
+
+{% block main %}
+        {% if get_flashed_messages() %}
+        <header>
+            <div class="alert" id="flash-message">
+                {{ get_flashed_messages() | join(" ") }}
+            </div>
+        </header>
+        <script>
+        setTimeout(function() {
+            document.getElementById('flash-message').style.display = 'none';
+        }, 2500);
+        </script>
+        {% endif %}
+    <div class="container">
+        <form action="/add_recipe" method="post" enctype="multipart/form-data">
+            <div class="up" id="up_recipe">
+                <div class="wrapper" style="height: 100%;" style="overflow: visible">
+                    <div class="left" id="foto_upload">
+                        <div class="preview_photo">
+                            <input type="file" id="image_input" name="image" required />
+                            <label for="image_input" id="input_label_for_image">Load the picture</label>
+                            <img id="preview" src="">
+                        </div>
+                    </div>
+                    <div class="right" id="informacao_receita">
+                        <div class="up form_add_recipe" id="recipe_name_add">
+                            <input type="text" id="name" name="name" placeholder="Recipe name" required>
+                        </div>
+                        <div class="bottom form_add_recipe" id="portion_prep">
+                            <div class="prep_por">
+                                <input  type="number" min="1" name="portions" id="portions" placeholder="Portions" required>
+                            </div>
+
+                            <div class="prep_por">
+                                <input  type="number" min="1" name="prep_time" id="prep_time" placeholder="Prep.time" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bottom" id="bottom_recipe">
+                <div class="wrapper" id="ing_method">
+                    <div class="left" id="div_ing">
+                        <label for="ingredients">Ingredients:</label>
+                        <textarea id="ingredients" name="ingredients" required></textarea>
+                    </div>
+                    <div class="right" id="div_method">
+                        <label for="method_prep">Method of preparation:</label>
+                        <textarea id="method_prep" name="method_prep" required></textarea>
+                    </div>
+                </div>
+                <button type="submit">SUBMIT RECIPE</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

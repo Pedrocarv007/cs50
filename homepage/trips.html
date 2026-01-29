@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+        <link href="styles.css" rel="stylesheet">
+        <title>Who am i?</title>
+    </head>
+    <body>
+        <nav class="navbar navbar-inverse">
+            <div class="container-fluid">
+              <div class="navbar-header">
+                <a class="navbar-brand" href="index.html">Who am i?</a>
+              </div>
+              <ul class="nav navbar-nav">
+                <li><a href="#">Hobby</a></li>
+                <li><a class="active" href="trips.html">Trips</a></li>
+                <li><a href="dog.html">My dog</a></li>
+              </ul>
+            </div>
+          </nav>
+
+        <div class="container">
+            <div class="slideshow-container">
+
+                <div class="mySlides">
+                  <img src="photos/img6.jpg" alt="img3">
+                </div>
+
+                <div class="mySlides">
+                  <img src="photos/img7.jpg" alt="img4">
+                </div>
+
+                <div class="mySlides">
+                  <img src="photos/img8.jpg" alt="img5">
+                </div>
+
+                <a class="prev" onclick="plusSlides(-1)">❮</a>
+                <a class="next" onclick="plusSlides(1)">❯</a>
+
+
+            </div>
+
+            <div class="about_me">
+                <h1>Where i would love do go</h1>
+                <p>SANTORINI!!!</p>
+                <h2>WHY??</h2>
+                <p>JUST BECAUSE IT IS BEATIFULL!!</p>
+            </div>
+        </div>
+
+          <footer>
+            <div>
+                <h1 class="text_footer">This is Pedro Carvalho!!</h1>
+            </div>
+          </footer>
+
+          <script>
+            let slideIndex = 1;
+            showSlides(slideIndex);
+
+            function plusSlides(n) {
+              showSlides(slideIndex += n);
+            }
+
+            function currentSlide(n) {
+              showSlides(slideIndex = n);
+            }
+
+            function showSlides(n) {
+              let i;
+              let slides = document.getElementsByClassName("mySlides");
+              if (n > slides.length) {slideIndex = 1}
+              if (n < 1) {slideIndex = slides.length}
+              for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+              }
+              slides[slideIndex-1].style.display = "block";
+            }
+            </script>
+
+    </body>
+</html>

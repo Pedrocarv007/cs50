@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{name}}
+{% endblock %}
+
+{% block main %}
+
+    <div class="container">
+        <form action="/add_recipe" method="post" enctype="multipart/form-data">
+            <div class="up" id="up_recipe">
+                <div class="wrapper" style="height: 100%;" style="overflow: visible">
+                    <div class="left" id="foto_upload">
+                        <div class="preview_photo">
+                            <img id="preview" src="/static/upload/{{ image }}" width="100%" height="100%" >
+                        </div>
+                    </div>
+                    <div class="right" id="informacao_receita">
+                        <div class="up form_add_recipe" id="recipe_name_add">
+                            <input value="{{ name }}" type="text" id="name" name="name" placeholder="Recipe name" disabled>
+                        </div>
+                        <div class="bottom form_add_recipe" id="portion_prep">
+                            <div class="prep_por">
+                                <label for="portions">Portion:</label>
+                                <input value="{{ portions }} " type="text"  name="portions" id="portions"  disabled>
+                            </div>
+
+                            <div class="prep_por">
+                                <label for="prep_time">Prep time:</label>
+                                <input value="{{ prep_time }} Min" type="text"  name="prep_time" id="prep_time"  disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bottom" id="bottom_recipe">
+                <div class="wrapper" id="ing_method">
+                    <div class="left" id="div_ing">
+                        <label for="ingredients">Ingredients:</label>
+                        <textarea  id="ingredients" name="ingredients" disabled>{{ ingredients }}</textarea>
+                    </div>
+                    <div class="right" id="div_method">
+                        <label for="method_prep">Method of preparation:</label>
+                        <textarea  id="method_prep" name="method_prep" disabled>{{ method_prep }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %}

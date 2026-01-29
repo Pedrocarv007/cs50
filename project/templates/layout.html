@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html>
+
+    <head>
+        <title>{% block title %}{% endblock %}</title>
+
+        <link href="/static/style.css" rel="stylesheet">
+        <script src="/static/script.js"></script>
+        <link rel="icon" href="/static/chef.png">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=League_Spartan&&Abril_Fatface&&Ubuntu">
+    </head>
+
+    <body>
+        <nav>
+            <div class="navbar">
+                <div class="div_img_nav"><img class="img_nav" src="/static/logo.png" alt="logo" width="10%" /></div>
+                <div class="div_button_nav">
+                    <li><a class="button_nav" href="/">Home</a></li>
+                </div>
+                <div class="div_button_nav">
+                    <li><a class="button_nav" href="/recipes">Recipes</a></li>
+                </div>
+                <div class="end">
+                    <div class="search">
+                        <form action="/search" method="post">
+                            <label id="label_search">
+                                Search...
+                            </label>
+                            <input id="input_search" name="input_search" type="search">
+                        </form>
+                    </div>
+                    {% if session["user_id"] %}
+                        <div id="foto_logged_div">
+                            <img class="button_nav" id="foto_logged" src="static/logged.png">
+                            <div class="dropdown_content caixa">
+                                <li><a class="button_nav estilo_letra"  href="/changepass">Change password</a></li>
+                                <li><a class="button_nav estilo_letra" href="/add_recipe">Add Recipe</a></li>
+                                <li><a class="button_nav estilo_letra" Style="color: red;" href="/logout">Log out</a></li>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="div_button_nav">
+                            <li><a class="button_nav" href="/login">Login</a></li>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+        <div class="wrapper">
+
+            <div class="center">
+                {% block main %}{% endblock %}
+            </div>
+
+        </div>
+        <footer>
+            <div class="wrapper">
+                <div class="left">
+                    <div class="div_img_footer">
+                        <img class="img_footer" src="/static/facebook.png" alt="Receitascarv">
+                        <p>Receitascarv</p>
+                    </div>
+                    <div class="div_img_footer">
+                        <img class="img_footer" src="/static/instagram.png" alt="Receitascarv">
+                        <p>@Receitascarv</p>
+                    </div>
+                </div>
+                <div class="middle">
+                    <p class="power">Powered by The Carv</p>
+                    <p class="email">receitascarv@gmail.com</p>
+                </div>
+                <div class="right">
+                    <div class="div_img_footer_right">
+                        <img class="img_footer" src="/static/chef.png" alt="chef">
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+
+</html>

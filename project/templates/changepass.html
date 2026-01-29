@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    {% if get_flashed_messages() %}
+    <header>
+        <div class="alert" id="flash-message">
+            {{ get_flashed_messages() | join(" ") }}
+        </div>
+    </header>
+    <script>
+    setTimeout(function() {
+        document.getElementById('flash-message').style.display = 'none';
+    }, 2500);
+    </script>
+    {% endif %}
+    <div class="change_pass">
+        <div class="div_change">
+            <form  action="/changepass" method="post">
+                <div class="cont">
+                    <input class="input_new_pass" type="password" name="pass" id="pass" required>
+                    <label class="label_new_pass" for="pass">Current password:</label>
+                </div>
+
+                <div class="cont">
+                    <input class="input_new_pass" type="password" name="new_pass" id="new_pass" required>
+                    <label class="label_new_pass" for="new_pass">New password:</label>
+                </div>
+
+                <button type="submit">CHANGE PASSWORD</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,6 @@
+1.
+First i would see the category of the songs that he listens then i would convert does category to it specific  color and see the most average color and the last
+and crete a aura with those average.
+
+2.
+i also could calculate his aura by looking for the type of music that the artist wrote and then convert to it specific color and create the aura

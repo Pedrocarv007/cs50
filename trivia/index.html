@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+        <script>
+            // TODO: Add code to check answers to questions
+            document.addEventListener('DOMContentLoaded', function() {
+
+                let correct = document.querySelector('.correct');
+                correct.addEventListener('click', function() {
+                correct.style.backgroundColor = 'green';
+                document.querySelector('#feed1').innerHTML = 'correct!';
+                });
+
+                let incorrect = document.querySelectorAll('.incorrect');
+                for (let i = 0; i < incorrect.length; i++) {
+                    incorrect[i].addEventListener('click', function() {
+                        incorrect[i].style.backgroundColor = 'red';
+                        document.querySelector('#feed1').innerHTML = 'incorrect!';
+                    });
+                }
+
+                document.querySelector('#check').addEventListener('click', function() {
+                    let inputfield = document.querySelector('input');
+                    if (inputfield.value === 'Rome' || inputfield.value === 'rome') {
+                        inputfield.style.backgroundColor = 'green';
+                        document.querySelector('#feed2').innerHTML = 'correct!';
+                    } else {
+                        inputfield.style.backgroundColor = 'red';
+                        document.querySelector('#feed2').innerHTML = 'incorrect!';
+                    }
+                });
+
+            });
+
+        </script>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div  class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <h3>What is the capital of Portugal?</h3>
+                <button class="incorrect">Paris</button>
+                <button class="correct">Lisbon</button>
+                <button class="incorrect">Madrid</button>
+                <button class="incorrect">Rome</button>
+                <button class="incorrect">Berlim</button>
+            </div>
+
+            <div id ="feed1"></div>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <h3>What´s the capital of Italy?</h3>
+                <input type="text" placeholder="Rome">
+                <button id="check">Check Answer</button>
+                <p id="feed2"></p>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+        <link href="styles.css" rel="stylesheet">
+        <title>Who am i?</title>
+    </head>
+    <body>
+        <nav class="navbar navbar-inverse">
+            <div class="container-fluid">
+              <div class="navbar-header">
+                <a class="navbar-brand active" href="#">Who am i?</a>
+              </div>
+              <ul class="nav navbar-nav">
+                <li><a href="hobby.html">Hobby</a></li>
+                <li><a href="trips.html">Trips</a></li>
+                <li><a href="dog.html">My dog</a></li>
+              </ul>
+            </div>
+          </nav>
+
+        <div class="container">
+            <div class="slideshow-container">
+
+                <div class="mySlides">
+                  <img src="photos/img1.jpg" alt="img1">
+                </div>
+
+                <div class="mySlides">
+                  <img src="photos/img2.jpg" alt="img1">
+                </div>
+
+                <div class="mySlides">
+                  <img src="photos/img12.jpg" alt="img1">
+                </div>
+
+                <a class="prev" onclick="plusSlides(-1)">❮</a>
+                <a class="next" onclick="plusSlides(1)">❯</a>
+
+
+            </div>
+
+            <div class="about_me">
+                <h1>who am I?</h1>
+                <p>My name is Pedro Carvalho, I was born in Brazil but have lived in Portugal for 7 years. I'm 17 years old and I started this course because I've always had a little interest in computing in general and I thought why not</p>
+                <h2>What this site is about?</h2>
+                <p>I created this website so I could talk a little about myself and my day to day life.</p>
+                <h1 style="text-align:center;">Enjoy</h1>
+            </div>
+        </div>
+
+          <footer>
+            <div>
+                <h1 class="text_footer">This is Pedro Carvalho!!</h1>
+            </div>
+          </footer>
+
+          <script>
+            let slideIndex = 1;
+            showSlides(slideIndex);
+
+            function plusSlides(n) {
+              showSlides(slideIndex += n);
+            }
+
+            function currentSlide(n) {
+              showSlides(slideIndex = n);
+            }
+
+            function showSlides(n) {
+              let i;
+              let slides = document.getElementsByClassName("mySlides");
+              if (n > slides.length) {slideIndex = 1}
+              if (n < 1) {slideIndex = slides.length}
+              for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+              }
+              slides[slideIndex-1].style.display = "block";
+            }
+            </script>
+
+    </body>
+</html>
